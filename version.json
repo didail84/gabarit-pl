@@ -43,11 +43,6 @@
    "sha256": "d9de4d37785c1c91064e0bf5f9e71a3423abf67a368f895d77a5dc167d72e8b3"
   },
   {
-   "chemin": "controle-socle.json",
-   "taille": 123,
-   "sha256": "87b3aaf37395323a46844d42e1fcbc1b9752f797ea17d2987fe6f8ad0e492039"
-  },
-  {
    "chemin": "gabarit.icns",
    "taille": 108278,
    "sha256": "1d6096325b69a3a85abf70c18e6b7ae6dc8602a0b76912d7b48e7aa23eb0fcef"
@@ -64,8 +59,8 @@
   },
   {
    "chemin": "gabarit.py",
-   "taille": 23876,
-   "sha256": "c1e15d0e3198d40e278e0c8e7a6927154ebd24b6d42b5610247dd31459f4ce44"
+   "taille": 24355,
+   "sha256": "4cd04d3fd956deabc7c99a1f19ad1a32814ec70c450936117fd06ba2a4e00135"
   }
  ]
 }

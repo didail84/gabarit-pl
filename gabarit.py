@@ -454,8 +454,14 @@ def serve(open_browser=True, port=PORT):
 # ---------- manifeste pour Relais ----------
 def manifest():
     files = []
+    try:   # seuls les fichiers enregistrés dans le dépôt (pas les rapports de banc ni les données locales)
+        suivis = set(subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n"))
+    except Exception:
+        suivis = None
     for p in sorted(ROOT.rglob("*")):
         rel_parts = p.relative_to(ROOT).parts
+        if p.name.startswith("controle-") or rel_parts[0] in ("donnees", "dist") or (suivis is not None and p.is_file() and p.relative_to(ROOT).as_posix() not in suivis):
+            continue
         if p.is_dir() or p.name in ("version.json", "CAHIER.md") or any(x.startswith(".") for x in rel_parts) or "__pycache__" in rel_parts:
             continue
         if rel_parts[0] in ("tests", "tools") or (rel_parts[0] == "app" and rel_parts[-1] != "index.html"):  # outils du dépôt, socle déjà recopié dans la page
