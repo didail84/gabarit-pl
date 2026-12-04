@@ -4,3 +4,5 @@ __pycache__/
 Thumbs.db
 *.log
 donnees/
+controle-socle.json
+dist/

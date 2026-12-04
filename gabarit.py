@@ -19,7 +19,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 APP_NAME = "Gabarit"
 ROOT = Path(__file__).resolve().parent
 APP_DIR = ROOT / "app"
@@ -455,7 +455,10 @@ def serve(open_browser=True, port=PORT):
 def manifest():
     files = []
     for p in sorted(ROOT.rglob("*")):
-        if p.is_dir() or p.name in ("version.json",) or p.name.startswith(".") or "__pycache__" in p.parts:
+        rel_parts = p.relative_to(ROOT).parts
+        if p.is_dir() or p.name in ("version.json", "CAHIER.md") or any(x.startswith(".") for x in rel_parts) or "__pycache__" in rel_parts:
+            continue
+        if rel_parts[0] in ("tests", "tools") or (rel_parts[0] == "app" and rel_parts[-1] != "index.html"):  # outils du dépôt, socle déjà recopié dans la page
             continue
         rel = p.relative_to(ROOT).as_posix()
         files.append({"chemin": rel, "taille": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()})

@@ -1,4 +1,4 @@
-GABARIT 2.2 — Itinéraires poids lourds chantier
+GABARIT 2.3 — Itinéraires poids lourds chantier
 ================================================
 
 Deux façons de l'utiliser

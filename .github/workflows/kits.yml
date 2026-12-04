@@ -1,0 +1,43 @@
+# Contrôle qualité à chaque modification ; kit Gabarit-x.y.z.zip joint à chaque release.
+name: Contrôle qualité et kit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Banc d'essai du socle
+        run: node tests/banc-socle.js
+      - name: La page et version.json sont à jour
+        run: |
+          python3 tools/integrer-socle.py
+          git diff --exit-code -- Gabarit.html app/index.html || (echo "Lancer « python3 tools/integrer-socle.py » puis enregistrer" && exit 1)
+  kit:
+    needs: qualite
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fabriquer le kit
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('version.json'))['version'])")
+          mkdir -p dist/Gabarit-$V
+          python3 -c "import json,shutil,os;d=json.load(open('version.json'));[ (os.makedirs(os.path.dirname('dist/Gabarit-$V/'+f['chemin']) or 'dist/Gabarit-$V', exist_ok=True), shutil.copy(f['chemin'],'dist/Gabarit-$V/'+f['chemin'])) for f in d['fichiers']]"
+          cp version.json dist/Gabarit-$V/
+          cd dist && zip -qr Gabarit-$V.zip Gabarit-$V
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: dist/*.zip
