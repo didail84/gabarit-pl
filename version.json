@@ -1,0 +1,66 @@
+{
+ "logiciel": "gabarit",
+ "nom": "Gabarit",
+ "version": "2.2.0",
+ "date": "2026-11-10",
+ "depot": "didail84/gabarit-pl",
+ "lancement": "gabarit.py",
+ "python_min": "3.8",
+ "fichiers": [
+  {
+   "chemin": "Gabarit.html",
+   "taille": 573337,
+   "sha256": "ca2919e7e0ffb3cc21744f58b05301d3c5b383c9196e7b2466b86047ae639956"
+  },
+  {
+   "chemin": "Installer Gabarit sur Mac.command",
+   "taille": 626,
+   "sha256": "32c6496f5a2668e557ed4e4e0770d1753f5f5514d1a89cd70144abdd03c4ed95"
+  },
+  {
+   "chemin": "Installer Gabarit sur Windows.bat",
+   "taille": 485,
+   "sha256": "f2700752268a0fecfab1db163a825201b0dff8a5459da16d21cf3f746e43c859"
+  },
+  {
+   "chemin": "LISEZMOI.txt",
+   "taille": 6514,
+   "sha256": "651963fc3fc43f3a25303817782d0c37ee7036f0bb83d02004a11a8565607745"
+  },
+  {
+   "chemin": "Lancer Gabarit sur Mac.command",
+   "taille": 390,
+   "sha256": "078b1740299139352597e313d51808cde5c9474456f46c3fb260165f5f20757a"
+  },
+  {
+   "chemin": "Lancer Gabarit sur Windows.bat",
+   "taille": 334,
+   "sha256": "ffe227327bcb6fefc9fa457f4e68279f8054b29cd40850096258d80a16777c14"
+  },
+  {
+   "chemin": "app/index.html",
+   "taille": 573337,
+   "sha256": "ca2919e7e0ffb3cc21744f58b05301d3c5b383c9196e7b2466b86047ae639956"
+  },
+  {
+   "chemin": "gabarit.icns",
+   "taille": 108278,
+   "sha256": "1d6096325b69a3a85abf70c18e6b7ae6dc8602a0b76912d7b48e7aa23eb0fcef"
+  },
+  {
+   "chemin": "gabarit.ico",
+   "taille": 44886,
+   "sha256": "5d6bc9755093f80b01c0e9421372e12793324b27faccdc7dd42f719ce1d055fb"
+  },
+  {
+   "chemin": "gabarit.png",
+   "taille": 13746,
+   "sha256": "40aae4e8d9c23b4cdc21163ec70200bc5867ff0fff4c0cf33937f2bcdab9a2f9"
+  },
+  {
+   "chemin": "gabarit.py",
+   "taille": 23611,
+   "sha256": "33bd8d7aa3be80b40002da060003d98631ba6521eb75b3d7e115effaee1d6b06"
+  }
+ ]
+}

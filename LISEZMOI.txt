@@ -1,0 +1,115 @@
+GABARIT 2.2 — Itinéraires poids lourds chantier
+================================================
+
+Deux façons de l'utiliser
+-------------------------
+1. Version fichier : ouvrez « Gabarit.html » (ou app/index.html) d'un double-clic
+   dans Chrome, Edge, Firefox ou Safari. Rien à installer. Les données restent
+   dans le navigateur de cet ordinateur (Réglages › Exporter pour les déplacer).
+
+2. Version installée (recommandée) : les données sont enregistrées sur le disque,
+   sauvegardées chaque jour, et peuvent être mises sur le NAS pour travailler à
+   plusieurs. Il faut Python 3.8 ou plus récent (gratuit).
+
+Installer sur Mac (macOS 12 compris)
+------------------------------------
+  - Python : dans le Terminal, tapez   brew install python   (si ce n'est pas déjà fait).
+  - Double-cliquez « Installer Gabarit sur Mac.command ».
+    Si le Mac refuse (« développeur non identifié ») : clic droit sur le fichier › Ouvrir › Ouvrir.
+  - Gabarit est ajouté dans Applications (dossier personnel) avec un raccourci sur le Bureau.
+
+Installer sur Windows
+---------------------
+  - Python : https://www.python.org/downloads/windows/ — cochez « Add python.exe to PATH ».
+  - Double-cliquez « Installer Gabarit sur Windows.bat ».
+  - Un raccourci Gabarit est créé sur le Bureau et dans le menu Démarrer.
+
+Gabarit s'ouvre dans une fenêtre Chrome ou Edge (sinon dans le navigateur par défaut).
+Le bouton « Quitter » en haut à droite l'arrête ; fermer la fenêtre l'arrête aussi
+au bout d'une minute environ.
+
+Où sont les données (version installée)
+---------------------------------------
+  Mac      : ~/Library/Application Support/Gabarit/donnees/gabarit-donnees.json
+  Windows  : %APPDATA%\Gabarit\donnees\gabarit-donnees.json
+  Sauvegardes quotidiennes (14 jours) dans le sous-dossier « sauvegardes ».
+  Le dossier se change dans Réglages › Où sont enregistrées vos données
+  (par exemple un dossier partagé du NAS pour que plusieurs postes travaillent ensemble).
+  À plusieurs : chaque poste reprend les modifications des autres toutes les minutes ; si deux
+  postes enregistrent en même temps, les deux modifications sont gardées (fiche par fiche :
+  véhicule, lieu, zone, livraison…). Le trajet en cours de calcul reste propre à chaque poste.
+
+Lieux partagés avec les autres logiciels
+----------------------------------------
+Dans Réglages, indiquez un « dossier commun » : Gabarit y tient à jour le fichier
+lieux-chantiers.json (chantiers, dépôts, carrières, fournisseurs). Le devis global,
+Plan Chantier ou un collègue peuvent le lire et l'enrichir. Format :
+
+  {
+    "format": "lieux-chantiers", "version": 1, "maj": "2026-10-29T10:00:00Z",
+    "lieux": [
+      { "id": "…", "nom": "Chantier Lambesc", "type": "chantier",   (depot, chantier, carriere, fournisseur, autre)
+        "adresse": "…", "lat": 43.65, "lng": 5.26,
+        "contact": "…", "tel": "…", "portail": "…", "retournement": "…", "consignes": "…",
+        "photos": [ { "id": "…", "legende": "…", "image": "data:image/jpeg;base64,…" } ],
+        "croquis": "data:image/jpeg;base64,…" ou null,
+        "maj": "2026-10-29T10:00:00Z" }
+    ],
+    "supprimes": { "id du lieu supprimé": "date de suppression" }
+  }
+
+  Règle de fusion : pour un même « id », la fiche dont « maj » est la plus récente gagne.
+
+Mises à jour (Relais)
+---------------------
+« version.json » liste chaque fichier avec sa taille et son empreinte SHA-256 : Relais
+peut ainsi n'envoyer que les fichiers modifiés. Après une modification, régénérez-le avec
+    python3 gabarit.py --manifest
+Gabarit vérifie aussi une fois par jour la dernière version publiée sur GitHub
+(dépôt réglable dans Réglages, par défaut didail84/gabarit-pl) et affiche un bandeau.
+
+Clé openrouteservice
+--------------------
+Le calcul d'itinéraire poids lourd demande une clé gratuite : voir Réglages dans le logiciel.
+
+Clé TomTom (facultative)
+------------------------
+Pour l'heure d'arrivée avec le trafic : clé gratuite sur developer.tomtom.com, à coller
+dans Réglages. Sans elle, tout le reste fonctionne.
+
+Zones à faibles émissions (ZFE)
+-------------------------------
+Onglet Fermetures & limites › « Charger la base nationale ». Renseignez la vignette
+Crit'Air de chaque camion (onglet Véhicules) : Gabarit signale les ZFE interdites et les
+contourne quand c'est possible. Si le téléchargement échoue, récupérez les deux fichiers
+GeoJSON de la « Base nationale consolidée des Zones à Faibles Émissions » sur
+data.gouv.fr et importez-les.
+
+Carte hors ligne (version installée)
+------------------------------------
+Les morceaux de carte affichés sont gardés dans le dossier « tuiles » à côté du fichier
+de configuration (Mac : ~/Library/Application Support/Gabarit ; Windows : %APPDATA%\Gabarit).
+Réglages › Carte hors ligne : garder la carte d'un trajet ou autour des lieux enregistrés.
+Le calcul d'un nouveau trajet demande toujours internet.
+
+Nouveautés 2.2
+--------------
+- ZFE : vignette Crit'Air par camion, alerte et contournement, règles à venir.
+- Météo sur le trajet (Open-Meteo) : vent, neige, verglas, accès chantier détrempé.
+- Optimisation de l'ordre des étapes avec créneaux horaires ; horaires d'arrivée par étape.
+- Services PL sur le trajet : parkings PL, gazole et AdBlue, aires, ponts-bascules,
+  lavage ; aire conseillée pour chaque pause obligatoire.
+- CO₂ par trajet, par rotation et dans le bilan (3,10 kg par litre, Base Empreinte ADEME).
+- Prévu / réalisé : comparaison avec la trace GPX réelle du chauffeur.
+- Onglet Bilan : km, coûts, CO₂, heures par mois, véhicule ou chantier ; export CSV.
+- Message « heure d'arrivée » prêt à envoyer (SMS, WhatsApp, e-mail).
+- Trafic TomTom : heure d'arrivée avec bouchons, incidents et travaux.
+- Envoi au GPS : itinéraire GPX (Garmin, Sygic, OsmAnd), trace GPX (TomTom GO), .itn.
+- Carte hors ligne dans la version installée.
+- Correction : la zone de travail ne rétrécit plus sur les onglets courts.
+
+Limites à connaître
+-------------------
+Les données (OpenStreetMap, openrouteservice, Bison Futé, altitudes satellite) peuvent
+être incomplètes. Radars : uniquement fixes. Barrières de dégel et samedis d'été : à saisir
+ou confirmer d'après les arrêtés de l'année. La signalisation sur place prime toujours.
