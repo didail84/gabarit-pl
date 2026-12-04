@@ -20,6 +20,8 @@ jobs:
         with: {node-version: 22}
       - name: Banc d'essai du socle
         run: node tests/banc-socle.js
+      - name: Banc d'essai des calculs (un seul cas faux bloque les kits)
+        run: node tests/banc-calculs.js
       - name: La page et version.json sont à jour
         run: |
           python3 tools/integrer-socle.py
