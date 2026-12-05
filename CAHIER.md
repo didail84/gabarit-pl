@@ -15,6 +15,8 @@ Dépôt : `didail84/gabarit-pl` (le dépôt `itineraire-poids-lourds`, créé pl
 
 ## Historique
 
+- 2026-12-05 — **2.4.0** : socle 3.0.0 « Le Carrefour » (réglages communs, registre et lancement des logiciels, Ctrl+Maj+K, rangement de la fenêtre, panneaux redimensionnables, dispositions, mode chantier, presse-papiers chantier, envois entre logiciels, Quoi de neuf, Prochainement, Mon idée, astuces, santé).
+
 - 2026-12-04 — banc d'essai des calculs `tests/banc-calculs.js` (47 cas, fonctions prises telles quelles dans app/index.html) : poids et dimensions du Code de la route, catégories de transport exceptionnel, Pâques et jours fériés, interdictions du week-end (fusion samedi férié + dimanche), samedis d'été, unités OpenStreetMap, vitesses PL ; distances refaites par une autre formule, coût d'un trajet, rotations, temps de conduite (CE 561/2006). Lancé avant la fabrication des kits.
 
 - 2026-12-04 — **2.3.0** : socle 2.0 recopié dans la page (Gabarit reste un seul fichier) : barre d'état, Ctrl+K sur les onglets et la base commune, assistant, profils, verrouillage, sauvegardes du navigateur, Réglages communs, plantages. `version.json` ne liste plus les fichiers internes de Git (correction de `gabarit.py --manifest`). Kit joint automatiquement à chaque release.
