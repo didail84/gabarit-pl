@@ -20,7 +20,7 @@ jobs:
   qualite:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - name: Banc d'essai du socle
@@ -36,7 +36,7 @@ jobs:
     if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fabriquer le kit
         run: |
           V=$(python3 -c "import json;print(json.load(open('version.json'))['version'])")
