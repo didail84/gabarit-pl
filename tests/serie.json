@@ -1,0 +1,36 @@
+{
+  "logiciel": "Gabarit (poids lourds)",
+  "bancs": [
+    "node tests/banc-calculs.js"
+  ],
+  "mutation": {
+    "fichiers": [
+      "app/index.html"
+    ],
+    "fonctions": {
+      "app/index.html": [
+        "hav",
+        "distToSeg",
+        "pointInZone",
+        "zoneArea",
+        "parseMeters",
+        "parseTonnes",
+        "parseSpeed",
+        "effSpeed",
+        "legalLimits",
+        "teInfo",
+        "easter",
+        "holidays",
+        "defaultSummer",
+        "banWindows",
+        "driveTimeline",
+        "tripCost",
+        "rotCalc"
+      ]
+    },
+    "commande": "node tests/banc-calculs.js",
+    "mutants": 30,
+    "seuil": 0.5,
+    "objectif": 0.7
+  }
+}
