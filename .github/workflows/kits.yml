@@ -44,7 +44,7 @@ jobs:
           python3 -c "import json,shutil,os;d=json.load(open('version.json'));[ (os.makedirs(os.path.dirname('dist/Gabarit-$V/'+f['chemin']) or 'dist/Gabarit-$V', exist_ok=True), shutil.copy(f['chemin'],'dist/Gabarit-$V/'+f['chemin'])) for f in d['fichiers']]"
           cp version.json dist/Gabarit-$V/
           cd dist && zip -qr Gabarit-$V.zip Gabarit-$V
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: Gabarit ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
           body_path: NOTES-VERSION.md
