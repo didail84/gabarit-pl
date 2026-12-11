@@ -2,15 +2,15 @@
  "logiciel": "gabarit",
  "nom": "Gabarit",
  "version": "2.4.0",
- "date": "2026-12-05",
+ "date": "2026-12-11",
  "depot": "didail84/gabarit-pl",
  "lancement": "gabarit.py",
  "python_min": "3.8",
  "fichiers": [
   {
    "chemin": "Gabarit.html",
-   "taille": 750992,
-   "sha256": "a2a7c246cf9286dedbc91a51d3e71e74da7fcdb1456d3ac4735e4f3d4ea33e0b"
+   "taille": 757469,
+   "sha256": "c8884bb4ef86b0c470bc26df1f25cbbb34ad9896c02dda6c5199cb22f2ed8bc2"
   },
   {
    "chemin": "Installer Gabarit sur Mac.command",
@@ -38,9 +38,14 @@
    "sha256": "ffe227327bcb6fefc9fa457f4e68279f8054b29cd40850096258d80a16777c14"
   },
   {
+   "chemin": "NOTES-VERSION.md",
+   "taille": 2003,
+   "sha256": "0186249097fb55a464e94a4efafb1e831dc61c7654ad76ba7359a44ee03ed568"
+  },
+  {
    "chemin": "app/index.html",
-   "taille": 750992,
-   "sha256": "a2a7c246cf9286dedbc91a51d3e71e74da7fcdb1456d3ac4735e4f3d4ea33e0b"
+   "taille": 757469,
+   "sha256": "c8884bb4ef86b0c470bc26df1f25cbbb34ad9896c02dda6c5199cb22f2ed8bc2"
   },
   {
    "chemin": "gabarit.icns",

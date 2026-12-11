@@ -22,3 +22,6 @@ Dépôt : `didail84/gabarit-pl` (le dépôt `itineraire-poids-lourds`, créé pl
 - 2026-12-04 — **2.3.0** : socle 2.0 recopié dans la page (Gabarit reste un seul fichier) : barre d'état, Ctrl+K sur les onglets et la base commune, assistant, profils, verrouillage, sauvegardes du navigateur, Réglages communs, plantages. `version.json` ne liste plus les fichiers internes de Git (correction de `gabarit.py --manifest`). Kit joint automatiquement à chaque release.
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.
+
+## Propriété (2026-12-11)
+- Mention « © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite. » en bas de la fenêtre (barre d'état) et dans « À propos » — socle 3.2.0 pour les logiciels JavaScript, étiquette permanente de la barre d'état pour les logiciels Python. Licence : tous droits réservés (fichier `LICENSE`, `"license": "UNLICENSED"`), validé par Didier le 11/12/2026.
