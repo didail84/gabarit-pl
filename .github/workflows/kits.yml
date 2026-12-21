@@ -1,4 +1,5 @@
-# Contrôle qualité à chaque modification ; kit Gabarit-x.y.z.zip joint à chaque release.
+# Contrôle qualité à chaque modification ; à chaque version (tag v*) : kit Gabarit-x.y.z.zip
+# + installateurs directs Windows (.exe), Mac (.zip et .dmg) et Linux (.deb et .tar.gz) joints à la release.
 name: Contrôle qualité et kit
 
 on:
@@ -16,6 +17,9 @@ concurrency:
   group: publication-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
+env:
+  PYTHON_EMBARQUE: "3.12.10"   # Python fourni dans l'installateur Windows (Windows 10 et 11)
+
 jobs:
   qualite:
     runs-on: ubuntu-latest
@@ -31,22 +35,120 @@ jobs:
         run: |
           python3 tools/integrer-socle.py
           git diff --exit-code -- Gabarit.html app/index.html || (echo "Lancer « python3 tools/integrer-socle.py » puis enregistrer" && exit 1)
-  kit:
+
+  paquets:
     needs: qualite
     if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fabriquer le kit
+      - name: Kit complet
         run: |
           V=$(python3 -c "import json;print(json.load(open('version.json'))['version'])")
-          mkdir -p dist/Gabarit-$V
-          python3 -c "import json,shutil,os;d=json.load(open('version.json'));[ (os.makedirs(os.path.dirname('dist/Gabarit-$V/'+f['chemin']) or 'dist/Gabarit-$V', exist_ok=True), shutil.copy(f['chemin'],'dist/Gabarit-$V/'+f['chemin'])) for f in d['fichiers']]"
-          cp version.json dist/Gabarit-$V/
-          cd dist && zip -qr Gabarit-$V.zip Gabarit-$V
+          mkdir -p kit/Gabarit-$V
+          python3 -c "import json,shutil,os;d=json.load(open('version.json'));[ (os.makedirs(os.path.dirname('kit/Gabarit-$V/'+f['chemin']) or 'kit/Gabarit-$V', exist_ok=True), shutil.copy(f['chemin'],'kit/Gabarit-$V/'+f['chemin'])) for f in d['fichiers']]"
+          cp version.json kit/Gabarit-$V/
+          chmod +x kit/Gabarit-$V/*.command kit/Gabarit-$V/*.sh
+          (cd kit && zip -qr Gabarit-$V.zip Gabarit-$V)
+      - name: Installateurs Mac (.app) et Linux (.deb, .tar.gz)
+        run: |
+          python3 tools/fabriquer-installateurs.py
+          mv kit/*.zip dist/sortie/
+          dpkg-deb --info dist/sortie/Gabarit-Linux.deb
+          ls -l dist/sortie
+      - name: Essai du paquet .deb (installation, lancement, désinstallation)
+        run: |
+          sudo apt-get install -y ./dist/sortie/Gabarit-Linux.deb
+          (gabarit --no-browser --port 47399 &) ; sleep 4
+          curl -sf http://127.0.0.1:47399/api/ping | tee /dev/stderr | grep -q '"gabarit"'
+          curl -sf http://127.0.0.1:47399/ | grep -q "Gabarit"
+          sudo apt-get remove -y gabarit
+      - uses: actions/upload-artifact@v4
+        with: {name: paquets, path: dist/sortie/*}
+      - uses: actions/upload-artifact@v4
+        with: {name: windows-src, path: dist/windows/src}
+      - name: Gabarit.app pour le .dmg
+        run: cd dist/mac && tar -czf ../gabarit-app.tar.gz Gabarit.app
+      - uses: actions/upload-artifact@v4
+        with: {name: mac-app, path: dist/gabarit-app.tar.gz}
+
+  windows:
+    needs: paquets
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: windows-src, path: src}
+      - name: Python embarqué
+        shell: pwsh
+        run: |
+          $u = "https://www.python.org/ftp/python/$env:PYTHON_EMBARQUE/python-$env:PYTHON_EMBARQUE-embed-amd64.zip"
+          Invoke-WebRequest $u -OutFile py.zip
+          Expand-Archive py.zip -DestinationPath src\python
+          if (-not (Test-Path src\python\pythonw.exe)) { throw "pythonw.exe absent" }
+      - name: Essai du lancement avec le Python embarqué
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath src\python\python.exe -ArgumentList "src\gabarit.py","--no-browser","--port","47399" -PassThru
+          Start-Sleep 6
+          $r = Invoke-RestMethod http://127.0.0.1:47399/api/ping
+          if ($r.app -ne "gabarit") { throw "Gabarit ne répond pas" }
+          Stop-Process $p.Id
+          Remove-Item -Recurse -Force src\__pycache__ -ErrorAction SilentlyContinue
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          $V = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          & $iscc "/DV=$V" "/DSrc=$PWD\src" "/DOut=$PWD\sortie" installateurs\windows\gabarit.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup a échoué" }
+      - name: Essai de l'installateur (installation silencieuse puis lancement)
+        shell: pwsh
+        run: |
+          Start-Process sortie\Gabarit-Windows-Installation.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          $app = "$env:LOCALAPPDATA\Programs\Gabarit"
+          if (-not (Test-Path "$app\python\pythonw.exe")) { throw "Installation incomplète" }
+          $p = Start-Process -FilePath "$app\python\python.exe" -ArgumentList "`"$app\gabarit.py`"","--no-browser","--port","47398" -PassThru
+          Start-Sleep 6
+          $r = Invoke-RestMethod http://127.0.0.1:47398/api/ping
+          if ($r.app -ne "gabarit") { throw "Gabarit installé ne répond pas" }
+          Stop-Process $p.Id
+      - uses: actions/upload-artifact@v4
+        with: {name: windows, path: sortie/Gabarit-Windows-Installation.exe}
+
+  publier:
+    needs: [paquets, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: art}
       - uses: softprops/action-gh-release@v2
         with:
           name: Gabarit ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
           body_path: NOTES-VERSION.md
           tag_name: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
-          files: dist/*.zip
+          make_latest: true
+          files: |
+            art/paquets/*
+            art/windows/*
+
+  # Le .dmg demande un poste Mac de GitHub, parfois indisponible : s'il échoue, Gabarit-Mac.zip reste là.
+  mac-dmg:
+    needs: publier
+    runs-on: macos-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: mac-app}
+      - name: Fabriquer Gabarit-Mac.dmg
+        run: |
+          mkdir dmg && tar -xzf gabarit-app.tar.gz -C dmg
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "Gabarit" -srcfolder dmg -ov -format UDZO Gabarit-Mac.dmg
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+          files: Gabarit-Mac.dmg

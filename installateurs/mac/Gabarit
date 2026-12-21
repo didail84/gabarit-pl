@@ -1,0 +1,15 @@
+#!/bin/bash
+# Lanceur de Gabarit.app : trouve Python 3.8+ et démarre Gabarit (fichiers dans Contents/Resources/gabarit).
+DIR="$(cd "$(dirname "$0")/../Resources/gabarit" && pwd)"
+CANDIDATS="/Library/Frameworks/Python.framework/Versions/Current/bin/python3 /usr/local/bin/python3 /opt/homebrew/bin/python3"
+for v in 3.13 3.12 3.11 3.10 3.9 3.8; do CANDIDATS="$CANDIDATS /Library/Frameworks/Python.framework/Versions/$v/bin/python3"; done
+# /usr/bin/python3 n'est utilisable que si les outils de ligne de commande d'Apple sont installés
+if xcode-select -p >/dev/null 2>&1; then CANDIDATS="$CANDIDATS /usr/bin/python3"; fi
+for c in $CANDIDATS; do
+  if [ -x "$c" ] && "$c" -c 'import sys; sys.exit(0 if sys.version_info>=(3,8) else 1)' 2>/dev/null; then
+    cd "$DIR" && exec "$c" gabarit.py
+  fi
+done
+REP=$(osascript -e 'display dialog "Gabarit a besoin de Python 3 (gratuit) pour fonctionner.\n\nTéléchargez « macOS 64-bit universal2 installer » sur python.org, installez-le, puis rouvrez Gabarit." buttons {"Fermer", "Ouvrir python.org"} default button 2 with title "Gabarit" with icon caution' 2>/dev/null)
+case "$REP" in *python.org*) open "https://www.python.org/downloads/macos/";; esac
+exit 1

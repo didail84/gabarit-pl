@@ -1,3 +1,25 @@
+## Gabarit 2.5.1
+
+### Télécharger et installer (un seul fichier, un double-clic)
+
+| Ordinateur | Fichier | Comment faire |
+|---|---|---|
+| **Windows 10 / 11** | [Gabarit-Windows-Installation.exe](https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Windows-Installation.exe) | Double-clic. Python est fourni : rien d’autre à installer. Si Windows affiche « Windows a protégé votre ordinateur » : *Informations complémentaires* › *Exécuter quand même*. |
+| **Mac** (macOS 12 compris) | [Gabarit-Mac.dmg](https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Mac.dmg) ou [Gabarit-Mac.zip](https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Mac.zip) | Ouvrez-le et glissez **Gabarit** dans **Applications**. Premier lancement : clic droit sur Gabarit › *Ouvrir* › *Ouvrir*. Il faut Python 3 (gratuit, python.org) : Gabarit propose le lien s’il manque. |
+| **Linux** Ubuntu, Debian, Mint, OpenMediaVault | [Gabarit-Linux.deb](https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Linux.deb) | Double-clic (Logithèque) ou `sudo apt install ./Gabarit-Linux.deb`. Gabarit apparaît dans le menu des applications. |
+| **Linux** autres | [Gabarit-Linux.tar.gz](https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Linux.tar.gz) | Décompressez, puis lancez `Installer Gabarit sur Linux.sh`. |
+
+Ces liens donnent toujours la **dernière version**. Installez par-dessus l’ancienne : vos trajets, véhicules et lieux sont conservés.
+Le kit complet `Gabarit-2.5.1.zip` (version fichier + scripts d’installation) reste joint plus bas.
+
+### Nouveautés
+- Installateurs directs pour Windows (Python embarqué), Mac (Gabarit.app) et Linux (.deb et archive avec script).
+- Script `Installer Gabarit sur Linux.sh` dans le kit.
+
+© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.
+
+---
+
 ## Gabarit 2.5.0
 
 ### Partager (socle 3.3)

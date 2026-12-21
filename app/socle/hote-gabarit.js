@@ -11,7 +11,7 @@
   'use strict';
   var S = window.Socle;
   if (!S) return;
-  S.init({logiciel: "Gabarit", version: "2.5.0", suite: 'chantier', cles: ["gabarit-pl-v2"], depot: 'didail84/gabarit-pl',
+  S.init({logiciel: "Gabarit", version: "2.5.1", suite: 'chantier', cles: ["gabarit-pl-v2"], depot: 'didail84/gabarit-pl',
     recharger: function () { location.reload(); }});
   var RETIRER = ["Ctrl+Z", "Ctrl+Maj+Z", "Ctrl+Maj+D"];
   S.raccourcis = S.raccourcis.filter(function (r) { return RETIRER.indexOf(r.combo) < 0; });
@@ -32,7 +32,10 @@
 
   /* ---------- Socle 3.0 : Le Carrefour — nouveautés, prochainement, liens avec les autres logiciels ---------- */
   var SC = window.Socle;
-  SC.conf.nouveautes = [{version: '2.5.0', date: '2026-12-12', lignes: [
+  SC.conf.nouveautes = [{version: '2.5.1', date: '2026-12-21', lignes: [
+    "Installateurs directs pour Windows (.exe, Python fourni : rien d’autre à installer), Mac (Gabarit.app, .dmg ou .zip) et Linux (.deb pour Ubuntu, Debian, Mint, OpenMediaVault, ou archive avec script d’installation).",
+    "Les données déjà enregistrées sont conservées : installez simplement par-dessus."
+  ]}, {version: '2.5.0', date: '2026-12-12', lignes: [
     "Envoyer (📤 en bas de la fenêtre, Ctrl+Maj+E) : par WhatsApp ou par mail, avec le PDF de l’écran affiché ; carnet de contacts commun à tous les logiciels.",
     "Imprimer (🖨, Ctrl+P) : avec l’en-tête de la société, la date, les numéros de page et la mention © DIDIER BELTRAN en pied de page.",
     "Documents et photos (📎, Ctrl+Maj+J) : pièces jointes rangées par dossier ; Numériser avec le scanner de l’ordinateur, la caméra ou une photo — recadrée, contrastée, plusieurs pages réunies en un seul PDF."

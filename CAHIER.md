@@ -15,6 +15,8 @@ Dépôt : `didail84/gabarit-pl` (le dépôt `itineraire-poids-lourds`, créé pl
 
 ## Historique
 
+- 2026-12-21 — **2.5.1** : installateurs directs joints à chaque release par GitHub Actions (`kits.yml`, fabrication `tools/fabriquer-installateurs.py`, modèles dans `installateurs/`) : Windows `Gabarit-Windows-Installation.exe` (Inno Setup, Python 3.12 embarqué, installation sans droits administrateur dans %LOCALAPPDATA%\Programs\Gabarit), Mac `Gabarit-Mac.zip` + `Gabarit-Mac.dmg` (Gabarit.app, Python 3.8+ requis, lien python.org s'il manque), Linux `Gabarit-Linux.deb` (/opt/gabarit, commande `gabarit`) et `Gabarit-Linux.tar.gz` (`Installer Gabarit sur Linux.sh`). Liens fixes : `releases/latest/download/<fichier>`. Chaque installateur est essayé par GitHub (installation + démarrage) avant publication.
+
 - 2026-12-12 — **2.5.0** : socle 3.3.0 « Partager » (envoyer par WhatsApp ou mail avec PDF de l’écran, contacts communs, impression avec en-tête et mention ©, numérisation scanner / caméra / photo en PDF, documents et photos par dossier).
 
 - 2026-12-05 — **2.4.0** : socle 3.0.0 « Le Carrefour » (réglages communs, registre et lancement des logiciels, Ctrl+Maj+K, rangement de la fenêtre, panneaux redimensionnables, dispositions, mode chantier, presse-papiers chantier, envois entre logiciels, Quoi de neuf, Prochainement, Mon idée, astuces, santé).

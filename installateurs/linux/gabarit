@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lance Gabarit installé par le paquet .deb
+exec python3 /opt/gabarit/gabarit.py "$@"

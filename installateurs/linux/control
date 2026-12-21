@@ -1,0 +1,13 @@
+Package: gabarit
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.8)
+Suggests: chromium | chromium-browser | google-chrome-stable | firefox | firefox-esr
+Maintainer: Didier Beltran <didail84@users.noreply.github.com>
+Homepage: https://github.com/didail84/gabarit-pl
+Description: Gabarit — itinéraires poids lourds vers les chantiers
+ Interdictions de tonnage, hauteur et largeur, fermetures, ZFE, temps de
+ conduite, coûts et CO2. © DIDIER BELTRAN — Toute reproduction et
+ modification du logiciel est interdite.

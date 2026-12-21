@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Gabarit
+Comment=Itinéraires poids lourds vers les chantiers
+Exec=gabarit
+Icon=gabarit
+Terminal=false
+Categories=Utility;
+StartupNotify=true

@@ -1,5 +1,16 @@
-GABARIT 2.3 — Itinéraires poids lourds chantier
+GABARIT 2.5 — Itinéraires poids lourds chantier
 ================================================
+
+Le plus simple : les installateurs directs (dernière version)
+------------------------------------------------------------
+  Windows : https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Windows-Installation.exe
+            (Python fourni, rien d'autre à installer)
+  Mac     : https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Mac.dmg
+            (glisser Gabarit dans Applications ; 1er lancement : clic droit › Ouvrir)
+  Linux   : https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Linux.deb
+            ou https://github.com/didail84/gabarit-pl/releases/latest/download/Gabarit-Linux.tar.gz
+  Toutes les versions : https://github.com/didail84/gabarit-pl/releases
+
 
 Deux façons de l'utiliser
 -------------------------
@@ -18,6 +29,12 @@ Installer sur Mac (macOS 12 compris)
     Si le Mac refuse (« développeur non identifié ») : clic droit sur le fichier › Ouvrir › Ouvrir.
   - Gabarit est ajouté dans Applications (dossier personnel) avec un raccourci sur le Bureau.
 
+Installer sur Linux (avec le kit)
+---------------------------------
+  - Python : sudo apt install python3   (souvent déjà présent).
+  - Lancez « Installer Gabarit sur Linux.sh » (clic droit › Exécuter, ou dans un terminal).
+  - Gabarit est ajouté au menu des applications.
+
 Installer sur Windows
 ---------------------
   - Python : https://www.python.org/downloads/windows/ — cochez « Add python.exe to PATH ».
@@ -32,6 +49,7 @@ Où sont les données (version installée)
 ---------------------------------------
   Mac      : ~/Library/Application Support/Gabarit/donnees/gabarit-donnees.json
   Windows  : %APPDATA%\Gabarit\donnees\gabarit-donnees.json
+  Linux    : ~/.local/share/gabarit/donnees/gabarit-donnees.json
   Sauvegardes quotidiennes (14 jours) dans le sous-dossier « sauvegardes ».
   Le dossier se change dans Réglages › Où sont enregistrées vos données
   (par exemple un dossier partagé du NAS pour que plusieurs postes travaillent ensemble).

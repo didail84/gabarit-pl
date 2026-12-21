@@ -19,7 +19,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "2.5.0"
+VERSION = "2.5.1"
 APP_NAME = "Gabarit"
 ROOT = Path(__file__).resolve().parent
 APP_DIR = ROOT / "app"
@@ -464,7 +464,7 @@ def manifest():
             continue
         if p.is_dir() or p.name in ("version.json", "CAHIER.md") or any(x.startswith(".") for x in rel_parts) or "__pycache__" in rel_parts:
             continue
-        if rel_parts[0] in ("tests", "tools") or (rel_parts[0] == "app" and rel_parts[-1] != "index.html"):  # outils du dépôt, socle déjà recopié dans la page
+        if rel_parts[0] in ("tests", "tools", "installateurs") or (rel_parts[0] == "app" and rel_parts[-1] != "index.html"):  # outils du dépôt, socle déjà recopié dans la page
             continue
         rel = p.relative_to(ROOT).as_posix()
         files.append({"chemin": rel, "taille": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()})
@@ -541,7 +541,7 @@ def install():
     else:
         desk = Path.home() / ".local" / "share" / "applications"
         desk.mkdir(parents=True, exist_ok=True)
-        (desk / "gabarit.desktop").write_text("[Desktop Entry]\nType=Application\nName=Gabarit\nComment=Itinéraires poids lourds\nExec=%s %s\nIcon=%s\nTerminal=false\nCategories=Utility;\n" % (py, target, dest / "gabarit.png"), "utf-8")
+        (desk / "gabarit.desktop").write_text("[Desktop Entry]\nType=Application\nName=Gabarit\nComment=Itinéraires poids lourds\nExec=\"%s\" \"%s\"\nIcon=%s\nTerminal=false\nCategories=Utility;\n" % (py, target, dest / "gabarit.png"), "utf-8")
         print("Gabarit installé (menu des applications).")
         subprocess.Popen([py, str(target)])
 

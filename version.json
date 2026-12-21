@@ -1,16 +1,21 @@
 {
  "logiciel": "gabarit",
  "nom": "Gabarit",
- "version": "2.5.0",
- "date": "2026-12-12",
+ "version": "2.5.1",
+ "date": "2026-12-21",
  "depot": "didail84/gabarit-pl",
  "lancement": "gabarit.py",
  "python_min": "3.8",
  "fichiers": [
   {
    "chemin": "Gabarit.html",
-   "taille": 799808,
-   "sha256": "b4c084c6ce600a2978578267d43b423847f13f2b26d661c9b770d864c1086a18"
+   "taille": 800182,
+   "sha256": "c3f3a384f767e4dbd8143795e6dc7313ffe66b03aa0fe43dddea65e67d1133bc"
+  },
+  {
+   "chemin": "Installer Gabarit sur Linux.sh",
+   "taille": 975,
+   "sha256": "a755703c93a5d398baaae9082d592c1289b8d327a1178fa659fa25dde2718ed5"
   },
   {
    "chemin": "Installer Gabarit sur Mac.command",
@@ -29,8 +34,13 @@
   },
   {
    "chemin": "LISEZMOI.txt",
-   "taille": 6514,
-   "sha256": "8691c175a71cd89f48d093e1b0b5bc533d6f806a6c6a2d02423b73f710fd6c28"
+   "taille": 7616,
+   "sha256": "ec5e47c5decba9711b56a688f361b31e8754363dcaf19966db35ab1555e2f37d"
+  },
+  {
+   "chemin": "Lancer Gabarit sur Linux.sh",
+   "taille": 369,
+   "sha256": "44265e5b2e817e56c2fcd823e970584945ca29624636a2b458dea47487f12a6d"
   },
   {
    "chemin": "Lancer Gabarit sur Mac.command",
@@ -44,13 +54,13 @@
   },
   {
    "chemin": "NOTES-VERSION.md",
-   "taille": 2565,
-   "sha256": "0f01c5e8331861725755fbb57add100ae43087a53afbca922cb7543e07a2926c"
+   "taille": 4485,
+   "sha256": "ae53adcf835baa9e9834d7ece72fee3f4b27a1adbc918948a1c2dc22b91e76e8"
   },
   {
    "chemin": "app/index.html",
-   "taille": 799808,
-   "sha256": "b4c084c6ce600a2978578267d43b423847f13f2b26d661c9b770d864c1086a18"
+   "taille": 800182,
+   "sha256": "c3f3a384f767e4dbd8143795e6dc7313ffe66b03aa0fe43dddea65e67d1133bc"
   },
   {
    "chemin": "gabarit.icns",
@@ -69,8 +79,8 @@
   },
   {
    "chemin": "gabarit.py",
-   "taille": 24355,
-   "sha256": "ae761a8a88ebf3a9a1eb876c9b8c1b002c145b60419162fb9be8c6d09123b742"
+   "taille": 24380,
+   "sha256": "0fd9f13b2d171db5b9924ca86c0caeb5defcf3e857e7241f1125b07a3ef83eeb"
   }
  ]
 }
